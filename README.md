@@ -11,8 +11,8 @@ a nahoře je stále viditelný pruh „Neoficiální koncept redesignu“.
 - `suunto-race.html` – produkt: galerie, cena, varianty (barva × balení), košík, parametry,
   srovnání s Race S, doprava a servis
 
-Texty, ceny a ceník dopravy jsou převzaty z hshsport.cz (listopad 2026). Fotografie produktů zatím
-nahrazují kreslené ilustrace.
+Texty, ceny, ceník dopravy a fotografie produktů jsou převzaty z hshsport.cz (listopad 2026),
+jen pro účely ukázky. Hero na úvodu je záměrně kreslený v SVG.
 
 ## Směr „Přístroj“
 
@@ -34,6 +34,7 @@ css/product.css   jen produkt
 js/main.js        menu, košík, karusel, upozornění
 js/product.js     varianty, galerie, množství, lepicí lišta na mobilu
 assets/           logo, favicon, zdroj SVG ikon (sprite.svg.html)
+assets/foto/      fotografie produktů ve WebP
 docs/puvodni/     snímky původního webu pro srovnání
 docs/koncept/     snímky konceptu (desktop 1440 px, mobil 375 px)
 ```

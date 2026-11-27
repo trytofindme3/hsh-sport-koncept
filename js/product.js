@@ -1,7 +1,7 @@
 /* =========================================================
    product.js – страница Suunto Race:
    1) варианты (цвет × балení) меняют название, цену, наличие,
-   2) галерея: миниатюры переключают ракурс,
+   2) галерея: набор фото меняется с цветом, миниатюры переключают фото,
    3) количество и «в корзину», 4) липкая панель на телефоне,
    5) подсветка текущего раздела в навигации страницы.
    ========================================================= */
@@ -68,26 +68,50 @@ function render() {
   codeWrap.hidden = !data.code;
   if (data.code) setText("code", data.code);
 
-  // Цвет нарисованных часов в галерее
-  document.querySelectorAll("[data-variant-color]").forEach((el) => {
-    el.classList.remove("v-charcoal", "v-amethyst", "v-birch");
-    el.classList.add(`v-${color}`);
-  });
+  // Галерея: перестраиваем, только если сменился цвет
+  if (color !== shownColor) showPhotos(color);
   document.title = `${name} – neoficiální koncept redesignu HSH Sport`;
 }
+
+/* ---------- 2. Галерея: фото с hshsport.cz для каждого цвета ---------- */
+const PHOTOS = {
+  charcoal: [
+    ["race-charcoal-1", "zepředu"],
+    ["race-charcoal-2", "z úhlu"],
+    ["race-charcoal-3", "s mapou na displeji"],
+    ["race-charcoal-4", "z boku"],
+    ["race-charcoal-5", "na zápěstí"],
+  ],
+  amethyst: [["race-amethyst-1", "zepředu"], ["race-amethyst-2", "z úhlu"]],
+  birch: [["race-birch-1", "z úhlu"], ["race-birch-2", "s mapou na displeji"]],
+};
+const mainImg = document.querySelector("[data-gallery-main]");
+const thumbsBox = document.querySelector("[data-thumbs]");
+let shownColor = null;
+
+function showPhotos(color) {
+  shownColor = color;
+  const title = `Suunto Race ${COLORS[color]}`;
+  const select = (i) => {
+    const [file, view] = PHOTOS[color][i];
+    mainImg.src = `assets/foto/${file}.webp`;
+    mainImg.alt = `${title} ${view}`;
+    [...thumbsBox.children].forEach((b, n) => b.setAttribute("aria-pressed", String(n === i)));
+  };
+  thumbsBox.innerHTML = "";
+  PHOTOS[color].forEach(([file, view], i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("aria-label", `Foto ${view}`);
+    b.innerHTML = `<img src="assets/foto/${file}.webp" alt="" loading="lazy">`;
+    b.addEventListener("click", () => select(i));
+    thumbsBox.append(b);
+  });
+  select(0);
+}
+
 form.addEventListener("change", render);
 render();
-
-/* ---------- 2. Галерея ---------- */
-const mainSvg = document.querySelector("[data-gallery-main]");
-const thumbs = document.querySelectorAll("[data-view]");
-thumbs.forEach((btn) =>
-  btn.addEventListener("click", () => {
-    mainSvg.setAttribute("viewBox", btn.dataset.view);
-    mainSvg.setAttribute("aria-label", `Suunto Race, ${btn.getAttribute("aria-label").toLowerCase()}`);
-    thumbs.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-  })
-);
 
 /* ---------- 3. Количество и добавление в корзину ---------- */
 const qty = document.getElementById("qty");

@@ -38,15 +38,6 @@
   <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 
-  <!-- Линейные рисунки для плейсхолдеров фото: 120×120 -->
-  <symbol id="ph-watch" viewBox="0 0 120 120"><rect x="45" y="6" width="30" height="26" rx="5"/><rect x="45" y="88" width="30" height="26" rx="5"/><circle cx="60" cy="60" r="29"/><circle cx="60" cy="60" r="21"/><rect x="89" y="54" width="5" height="12" rx="1.5"/><path d="M52 60h16M60 52v8"/></symbol>
-  <symbol id="ph-analog" viewBox="0 0 120 120"><rect x="47" y="6" width="26" height="28" rx="4"/><rect x="47" y="86" width="26" height="28" rx="4"/><circle cx="60" cy="60" r="27"/><path d="M60 60V43M60 60l11 7M60 36v3M60 81v3M36 60h3M81 60h3"/><rect x="87" y="56" width="5" height="8" rx="1.5"/></symbol>
-  <symbol id="ph-compass" viewBox="0 0 120 120"><rect x="32" y="10" width="56" height="100" rx="8"/><circle cx="60" cy="74" r="20"/><path d="M60 58l5 16-5 16-5-16zM60 18v26M53 26l7-8 7 8"/></symbol>
-  <symbol id="ph-pawn" viewBox="0 0 120 120"><circle cx="60" cy="34" r="12"/><path d="M48 50h24M52 50c0 18-6 28-10 38h36c-4-10-10-20-10-38"/><rect x="36" y="88" width="48" height="12" rx="3"/></symbol>
-  <symbol id="ph-clock" viewBox="0 0 120 120"><rect x="16" y="46" width="88" height="46" rx="6"/><rect x="26" y="58" width="30" height="18" rx="2"/><rect x="64" y="58" width="30" height="18" rx="2"/><rect x="28" y="36" width="22" height="10" rx="2"/><rect x="70" y="36" width="22" height="10" rx="2"/></symbol>
-  <symbol id="ph-band" viewBox="0 0 120 120"><ellipse cx="60" cy="64" rx="42" ry="24"/><ellipse cx="60" cy="64" rx="33" ry="16"/><rect x="44" y="30" width="32" height="22" rx="9"/></symbol>
-  <symbol id="ph-voucher" viewBox="0 0 120 120"><rect x="14" y="32" width="92" height="56" rx="6"/><path d="M80 32v56" stroke-dasharray="4 5"/><path d="M28 52h34M28 64h22"/></symbol>
-
   <!-- Отрисованные часы (Suunto Race) – «яркий момент» hero и галереи.
        Цвета берутся из CSS-переменных на родителе:
        --case корпус, --bezel ободок, --tick деления, --strap ремешок -->
@@ -197,8 +188,7 @@
       </div>
       <div class="cat-grid">
         <article class="cat">
-          <!-- FOTO: nahradit <svg> za <img> kategorie -->
-          <div class="ph"><svg aria-hidden="true"><use href="#ph-watch"/></svg></div>
+          <div class="ph ph--cover"><img src="assets/foto/kat-sportovni-hodinky.webp" alt="Suunto Race na zápěstí běžce" loading="lazy"></div>
           <div class="cat-body">
             <h3 class="h-card"><a href="#" data-koncept>Sportovní hodinky</a></h3>
             <p class="cat-brands">
@@ -207,7 +197,7 @@
           </div>
         </article>
         <article class="cat">
-          <div class="ph"><svg aria-hidden="true"><use href="#ph-analog"/></svg></div>
+          <div class="ph ph--cover"><img src="assets/foto/kat-hodinky.webp" alt="Hodinky Timex" loading="lazy"></div>
           <div class="cat-body">
             <h3 class="h-card"><a href="#" data-koncept>Hodinky</a></h3>
             <p class="cat-brands">
@@ -216,7 +206,7 @@
           </div>
         </article>
         <article class="cat">
-          <div class="ph"><svg aria-hidden="true"><use href="#ph-compass"/></svg></div>
+          <div class="ph ph--cover"><img src="assets/foto/kat-sportovni-potreby.webp" alt="Buzola a čip SPORTident na mapě" loading="lazy"></div>
           <div class="cat-body">
             <h3 class="h-card"><a href="#" data-koncept>Sportovní potřeby</a></h3>
             <p class="cat-brands">
@@ -225,7 +215,7 @@
           </div>
         </article>
         <article class="cat">
-          <div class="ph"><svg aria-hidden="true"><use href="#ph-pawn"/></svg></div>
+          <div class="ph ph--cover"><img class="pos-right" src="assets/foto/kat-hry.webp" alt="Dřevěné šachové figurky" loading="lazy"></div>
           <div class="cat-body">
             <h3 class="h-card"><a href="#" data-koncept>Hry</a></h3>
             <p class="cat-brands">
@@ -251,49 +241,49 @@
 
       <div class="track" data-track tabindex="0" aria-label="Doporučené produkty">
         <article class="product-card"><a href="#" data-koncept>
-          <div class="ph"><svg aria-hidden="true"><use href="#ph-watch"/></svg></div>
+          <div class="ph ph--photo"><img src="assets/foto/vertical-2.webp" alt="Suunto Vertical 2 Black Performance" loading="lazy" width="600" height="600"></div>
           <p class="brand">Suunto</p>
           <h3>Suunto Vertical 2 Black Performance</h3>
           <p class="price"><span class="price-now">16 480 Kč</span></p>
         </a></article>
         <article class="product-card"><a href="#" data-koncept>
-          <div class="ph"><svg aria-hidden="true"><use href="#ph-watch"/></svg></div>
+          <div class="ph ph--photo"><img src="assets/foto/run-2-gold.webp" alt="Suunto Run 2 Feather Gold 4 GB" loading="lazy" width="600" height="600"></div>
           <p class="brand">Suunto</p>
           <h3>Suunto Run 2 Feather Gold 4 GB</h3>
           <p class="price"><span class="price-now">7 330 Kč</span></p>
         </a></article>
         <article class="product-card"><a href="#" data-koncept>
-          <div class="ph"><svg aria-hidden="true"><use href="#ph-watch"/></svg></div>
+          <div class="ph ph--photo"><img src="assets/foto/ambit3-sport.webp" alt="Suunto Ambit3 Sport Black" loading="lazy" width="600" height="600"></div>
           <p class="brand">Suunto</p>
           <h3>Suunto Ambit3 Sport Black</h3>
           <p class="price"><span class="price-now">3 690 Kč</span><span class="price-old">9 590 Kč</span><span class="price-off">−62 %</span></p>
         </a></article>
         <article class="product-card"><a href="#" data-koncept>
-          <div class="ph"><svg aria-hidden="true"><use href="#ph-watch"/></svg></div>
+          <div class="ph ph--photo"><img src="assets/foto/ignite-2.webp" alt="Polar Ignite 2 Crystal Gold Champagne" loading="lazy" width="600" height="600"></div>
           <p class="brand">Polar</p>
           <h3>Polar Ignite 2 Crystal Gold Champagne</h3>
           <p class="price"><span class="price-now">4 590 Kč</span><span class="price-old">6 990 Kč</span><span class="price-off">−34 %</span></p>
         </a></article>
         <article class="product-card"><a href="#" data-koncept>
-          <div class="ph"><svg aria-hidden="true"><use href="#ph-clock"/></svg></div>
+          <div class="ph ph--photo"><img src="assets/foto/dgt-3000.webp" alt="DGT 3000 profesionální šachové hodiny" loading="lazy" width="600" height="600"></div>
           <p class="brand">DGT</p>
           <h3>DGT 3000 profesionální šachové hodiny</h3>
           <p class="price"><span class="price-now">2 090 Kč</span><span class="price-old">2 999 Kč</span><span class="price-off">−30 %</span></p>
         </a></article>
         <article class="product-card"><a href="#" data-koncept>
-          <div class="ph"><svg aria-hidden="true"><use href="#ph-band"/></svg></div>
+          <div class="ph ph--photo"><img src="assets/foto/coros-hrm.webp" alt="COROS HRM snímač tepu na paži, edice Jakob Ingebrigtsen" loading="lazy" width="600" height="600"></div>
           <p class="brand">Coros</p>
           <h3>COROS HRM snímač tepu na paži, edice Jakob Ingebrigtsen</h3>
           <p class="price"><span class="price-now">2 390 Kč</span></p>
         </a></article>
         <article class="product-card"><a href="#" data-koncept>
-          <div class="ph"><svg aria-hidden="true"><use href="#ph-watch"/></svg></div>
+          <div class="ph ph--photo"><img src="assets/foto/run-2-green.webp" alt="Suunto Run 2 Aloe Green 4 GB" loading="lazy" width="600" height="600"></div>
           <p class="brand">Suunto</p>
           <h3>Suunto Run 2 Aloe Green 4 GB</h3>
           <p class="price"><span class="price-now">7 330 Kč</span></p>
         </a></article>
         <article class="product-card"><a href="#" data-koncept>
-          <div class="ph"><svg aria-hidden="true"><use href="#ph-voucher"/></svg></div>
+          <div class="ph ph--photo"><img src="assets/foto/poukaz-1000.webp" alt="Dárkový poukaz H.S.H Sport 1 000 Kč" loading="lazy" width="600" height="600"></div>
           <p class="brand">H.S.H Sport</p>
           <h3>Dárkový poukaz H.S.H Sport 1 000 Kč</h3>
           <p class="price"><span class="price-now">1 000 Kč</span></p>
@@ -419,7 +409,7 @@
         <li><a class="link" href="#" data-koncept>Osobní údaje</a></li>
       </ul>
       <span>© 2026 H.S.H Sport s.r.o.</span>
-      <p class="footer-note">Neoficiální koncept redesignu, který vytvořil Olzhas Ashimov. Nejde o skutečný obchod, objednávky se neodesílají. Texty a ceny převzaty z hshsport.cz pro ukázku.</p>
+      <p class="footer-note">Neoficiální koncept redesignu, který vytvořil Olzhas Ashimov. Nejde o skutečný obchod, objednávky se neodesílají. Texty, ceny a fotografie produktů převzaty z hshsport.cz pro ukázku.</p>
     </div>
   </div>
 </footer>

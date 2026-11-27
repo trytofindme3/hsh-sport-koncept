@@ -102,9 +102,8 @@
   border-radius: var(--r-panel); /* 16 − отступ 8 = 8 у фото внутри */
   padding: 8px 8px 20px;
 }
-.cat .ph { aspect-ratio: 4 / 3; border-radius: 8px; } /* 12 − 4 вложенный радиус ≈ 8 */
-.cat .ph svg { width: 34%; }
-.cat:first-child .ph { aspect-ratio: auto; flex: 1; min-height: 200px; }
+/* Фото одной высоты во всех карточках ряда */
+.cat .ph { aspect-ratio: auto; height: 240px; border-radius: 8px; } /* 16 − отступ 8 = 8 */
 .cat-body { padding: 16px 12px 0; }
 .cat h3 a { transition: color var(--fast) var(--ease); }
 .cat h3 a:hover { color: var(--accent); }
@@ -113,14 +112,13 @@
 
 @media (max-width: 1024px) {
   .cat-grid { grid-template-columns: repeat(2, 1fr); }
-  .cat:first-child .ph { aspect-ratio: 4 / 3; flex: none; min-height: 0; }
+  .cat .ph { aspect-ratio: 4 / 3; height: auto; }
 }
 /* На телефоне категории – компактный список: миниатюра + текст */
 @media (max-width: 720px) {
   .cat-grid { grid-template-columns: 1fr; gap: 8px; }
   .cat { flex-direction: row; align-items: center; padding: 8px; gap: 4px; }
-  .cat .ph, .cat:first-child .ph { width: 88px; aspect-ratio: 1; flex: none; }
-  .cat .ph svg { width: 50%; }
+  .cat .ph { width: 88px; height: 88px; flex: none; }
   .cat-body { padding: 0 8px 0 12px; }
   .cat .h-card { font-size: 18px; line-height: 24px; }
   .cat-brands { margin-top: 4px; font-size: 13px; line-height: 18px; }
@@ -151,8 +149,8 @@
 .track::-webkit-scrollbar { display: none; }
 .product-card { scroll-snap-align: start; }
 .product-card a { display: block; }
-.product-card .ph { margin-bottom: 16px; transition: background-color var(--fast) var(--ease); }
-.product-card a:hover .ph { background: #e3e3e2; }
+.product-card .ph { margin-bottom: 16px; transition: border-color var(--fast) var(--ease); }
+.product-card a:hover .ph { border-color: rgba(26, 26, 26, 0.3); }
 .product-card .brand { font-size: 14px; line-height: 20px; color: var(--muted); }
 .product-card h3 { margin-top: 4px; font-size: 16px; line-height: 22px; font-weight: 500; min-height: 44px; }
 .product-card a:hover h3 { text-decoration: underline; text-underline-offset: 3px; }

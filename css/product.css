@@ -16,38 +16,28 @@
   align-items: start;
 }
 
-/* Галерея: большая сцена + миниатюры-ракурсы */
+/* Галерея: большое фото на белом (снимки сняты на белом фону) + миниатюры */
 .gallery { position: sticky; top: 144px; }
 .gallery-main {
   aspect-ratio: 1;
-  display: grid; place-items: center;
-  background: var(--stage);
+  background: var(--card);
+  border: 1px solid var(--line);
   border-radius: var(--r-panel);
   overflow: hidden;
 }
-.gallery-main svg {
-  width: 62%; height: 62%;
-  filter: drop-shadow(0 24px 32px rgba(0, 0, 0, 0.45));
-}
-.thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 12px; }
+.gallery-main img { width: 100%; height: 100%; object-fit: contain; padding: 4%; }
+.thumbs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 12px; }
 .thumbs button {
   aspect-ratio: 1;
-  display: grid; place-items: center;
   padding: 0;
-  background: var(--stage);
-  border: 2px solid transparent; border-radius: var(--r-card);
+  background: var(--card);
+  border: 1px solid var(--line); border-radius: var(--r-card);
   overflow: hidden;
   transition: border-color var(--fast) var(--ease);
 }
-.thumbs button svg { width: 70%; height: 70%; }
+.thumbs img { width: 100%; height: 100%; object-fit: contain; }
 .thumbs button:hover { border-color: rgba(26, 26, 26, 0.3); }
-.thumbs button[aria-pressed="true"] { border-color: var(--text); }
-.gallery-note { margin-top: 12px; font-size: 13px; line-height: 18px; color: var(--muted); }
-
-/* Варианты цвета часов: переменные для символа #watch */
-.v-charcoal { --case: #3b3c40; --bezel: #5d5f64; --tick: #d2d4d8; --strap: #2e2f32; }
-.v-amethyst { --case: #3a3740; --bezel: #77698a; --tick: #ebe6f0; --strap: #4a4252; }
-.v-birch    { --case: #d9d4c9; --bezel: #a8a49b; --tick: #2a2a2a; --strap: #e9e5dc; }
+.thumbs button[aria-pressed="true"] { border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
 
 /* ---------- Блок покупки ---------- */
 .buy { padding-top: 8px; }
@@ -214,9 +204,7 @@
   .crumbs { padding-block: 12px; }
   /* Галерея ниже, чтобы цена попала на первый экран */
   .gallery-main { aspect-ratio: 4 / 3; border-radius: var(--r-card); }
-  .gallery-main svg { height: 84%; }
-  .thumbs { grid-template-columns: repeat(4, 64px); gap: 8px; margin-top: 8px; }
-  .gallery-note { display: none; }
+  .thumbs { grid-template-columns: repeat(5, 56px); gap: 8px; margin-top: 8px; }
   /* Таблица доставки прокручивается вбок, а не сжимается */
   .delivery-grid .spec-table { min-width: 520px; }
   .thumbs button { border-radius: 8px; }
