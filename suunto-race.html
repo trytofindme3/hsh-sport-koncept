@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Neoficiální koncept: nesmí se indexovat ani zaměnit za skutečný obchod -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Suunto Race – neoficiální koncept redesignu HSH Sport</title>
+  <meta name="description" content="Neoficiální koncept stránky produktu Suunto Race. Nejde o skutečný obchod.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/product.css">
+</head>
+<body>
+<!-- SVG-спрайт: иконки и отрисованные часы (исходник: assets/sprite.svg.html) -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <!-- UI-иконки в стиле lucide: 24×24, обводка задаётся в CSS (.icon) -->
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2 2h2l2.7 12.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L22 7H5.1"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.6a1 1 0 0 0-.2-.6l-3.5-4.4a1 1 0 0 0-.8-.4H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
+  <symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9 4.5 4h15L21 9M4 9v11h16V9M9 20v-6h6v6M3 9h18"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><path d="M3 8h18v4H3zM12 8v13M19 12v9H5v-9M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+
+  <!-- Линейные рисунки для плейсхолдеров фото: 120×120 -->
+  <symbol id="ph-watch" viewBox="0 0 120 120"><rect x="45" y="6" width="30" height="26" rx="5"/><rect x="45" y="88" width="30" height="26" rx="5"/><circle cx="60" cy="60" r="29"/><circle cx="60" cy="60" r="21"/><rect x="89" y="54" width="5" height="12" rx="1.5"/><path d="M52 60h16M60 52v8"/></symbol>
+  <symbol id="ph-analog" viewBox="0 0 120 120"><rect x="47" y="6" width="26" height="28" rx="4"/><rect x="47" y="86" width="26" height="28" rx="4"/><circle cx="60" cy="60" r="27"/><path d="M60 60V43M60 60l11 7M60 36v3M60 81v3M36 60h3M81 60h3"/><rect x="87" y="56" width="5" height="8" rx="1.5"/></symbol>
+  <symbol id="ph-compass" viewBox="0 0 120 120"><rect x="32" y="10" width="56" height="100" rx="8"/><circle cx="60" cy="74" r="20"/><path d="M60 58l5 16-5 16-5-16zM60 18v26M53 26l7-8 7 8"/></symbol>
+  <symbol id="ph-pawn" viewBox="0 0 120 120"><circle cx="60" cy="34" r="12"/><path d="M48 50h24M52 50c0 18-6 28-10 38h36c-4-10-10-20-10-38"/><rect x="36" y="88" width="48" height="12" rx="3"/></symbol>
+  <symbol id="ph-clock" viewBox="0 0 120 120"><rect x="16" y="46" width="88" height="46" rx="6"/><rect x="26" y="58" width="30" height="18" rx="2"/><rect x="64" y="58" width="30" height="18" rx="2"/><rect x="28" y="36" width="22" height="10" rx="2"/><rect x="70" y="36" width="22" height="10" rx="2"/></symbol>
+  <symbol id="ph-band" viewBox="0 0 120 120"><ellipse cx="60" cy="64" rx="42" ry="24"/><ellipse cx="60" cy="64" rx="33" ry="16"/><rect x="44" y="30" width="32" height="22" rx="9"/></symbol>
+  <symbol id="ph-voucher" viewBox="0 0 120 120"><rect x="14" y="32" width="92" height="56" rx="6"/><path d="M80 32v56" stroke-dasharray="4 5"/><path d="M28 52h34M28 64h22"/></symbol>
+
+  <!-- Отрисованные часы (Suunto Race) – «яркий момент» hero и галереи.
+       Цвета берутся из CSS-переменных на родителе:
+       --case корпус, --bezel ободок, --tick деления, --strap ремешок -->
+  <symbol id="watch" viewBox="0 0 400 480">
+    <defs>
+      <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#fff" stop-opacity=".22"/>
+        <stop offset=".5" stop-color="#fff" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <!-- ремешок -->
+    <rect x="138" y="0" width="124" height="120" rx="20" style="fill:var(--strap)"/>
+    <rect x="138" y="360" width="124" height="120" rx="20" style="fill:var(--strap)"/>
+    <g style="fill:var(--case)" opacity=".5"><circle cx="200" cy="410" r="5"/><circle cx="200" cy="434" r="5"/><circle cx="200" cy="458" r="5"/></g>
+    <!-- кнопки и корона -->
+    <rect x="340" y="176" width="18" height="36" rx="5" style="fill:var(--case)"/>
+    <rect x="340" y="268" width="18" height="36" rx="5" style="fill:var(--case)"/>
+    <rect x="344" y="221" width="20" height="38" rx="6" style="fill:var(--bezel)"/>
+    <!-- корпус и ободок с делениями -->
+    <rect x="124" y="84" width="152" height="312" rx="40" style="fill:var(--case)"/>
+    <circle cx="200" cy="240" r="152" style="fill:var(--case)"/>
+    <circle cx="200" cy="240" r="140" style="fill:var(--bezel)"/>
+    <circle cx="200" cy="240" r="131" fill="none" style="stroke:var(--tick)" stroke-width="7" stroke-dasharray="1.6 12.12" transform="rotate(-90.35 200 240)"/>
+    <circle cx="200" cy="240" r="131" fill="none" style="stroke:var(--tick)" stroke-width="12" stroke-dasharray="3.4 65.19" transform="rotate(-90.7 200 240)"/>
+    <circle cx="200" cy="240" r="152" fill="url(#sheen)"/>
+    <!-- экран AMOLED -->
+    <circle cx="200" cy="240" r="118" fill="#060607"/>
+    <!-- кольцо пульсовых зон: 5 сегментов, текущая зона 3 -->
+    <g fill="none" stroke-width="7" stroke-linecap="round">
+      <circle cx="200" cy="240" r="106" stroke="#7d8ea0" stroke-dasharray="76 700" transform="rotate(152 200 240)"/>
+      <circle cx="200" cy="240" r="106" stroke="#3fa0e0" stroke-dasharray="76 700" transform="rotate(200 200 240)"/>
+      <circle cx="200" cy="240" r="106" stroke="#4cc38a" stroke-dasharray="76 700" transform="rotate(248 200 240)"/>
+      <circle cx="200" cy="240" r="106" stroke="#f0a43a" stroke-dasharray="76 700" transform="rotate(296 200 240)"/>
+      <circle cx="200" cy="240" r="106" stroke="#e5484d" stroke-dasharray="76 700" transform="rotate(344 200 240)"/>
+    </g>
+    <circle cx="196" cy="134" r="7" fill="#fff" stroke="#060607" stroke-width="3"/>
+    <!-- данные на циферблате -->
+    <g font-family="Archivo, sans-serif" text-anchor="middle">
+      <text x="200" y="196" font-size="17" fill="#a6a7ab" letter-spacing=".5">PÁ 27</text>
+      <text x="200" y="262" font-size="70" font-weight="500" fill="#f2f2f2" style="font-stretch:78%">10:08</text>
+      <text x="200" y="300" font-size="20" fill="#4cc38a">142 tep/min</text>
+      <text x="200" y="326" font-size="14" fill="#a6a7ab">zóna 3</text>
+    </g>
+  </symbol>
+</svg>
+
+<div class="concept-bar">
+  <div class="container">
+    <span>Neoficiální koncept redesignu – Olzhas Ashimov</span>
+    <a class="link" href="https://www.hshsport.cz" rel="noopener">Skutečný web hshsport.cz</a>
+  </div>
+</div>
+
+<!-- ============ Шапка (та же, что на главной) ============ -->
+<header class="site-header">
+  <div class="container header-row">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" data-menu-btn>
+      <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+      <span class="sr-only">Menu</span>
+    </button>
+
+    <a class="logo" href="index.html"><img src="assets/logo-sport.png" alt="HSH Sport – úvodní stránka" width="169" height="96"></a>
+
+    <form class="search" role="search" data-koncept-form>
+      <label class="sr-only" for="q">Hledat zboží</label>
+      <input id="q" type="search" placeholder="Hledat hodinky, buzoly, šachy" autocomplete="off">
+      <button type="submit"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="sr-only">Hledat</span></button>
+    </form>
+
+    <nav class="header-links" aria-label="Služby">
+      <a href="index.html#prodejna">Prodejna Smíchov</a>
+    </nav>
+
+    <a class="cart" href="#" data-koncept>
+      <svg class="icon" aria-hidden="true"><use href="#i-cart"/></svg>
+      <span class="cart-label">Košík</span>
+      <span class="cart-count" data-cart-count aria-label="Počet kusů v košíku">0</span>
+    </a>
+  </div>
+
+  <nav class="main-nav" id="main-nav" aria-label="Kategorie" data-menu>
+    <div class="container">
+      <ul>
+        <li><a href="#" data-koncept aria-current="page">Sportovní hodinky</a></li>
+        <li><a href="#" data-koncept>Hodinky</a></li>
+        <li><a href="#" data-koncept>Sportovní potřeby</a></li>
+        <li><a href="#" data-koncept>Hry</a></li>
+        <li class="nav-secondary"><a href="#" data-koncept>Akce</a></li>
+        <li><a href="index.html#servis">Servis</a></li>
+        <li><a href="index.html#o-nas">O nás</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<main id="obsah" class="container">
+
+  <!-- Хлебные крошки. Предлагаемый чистый URL: /sportovni-hodinky/suunto/race -->
+  <nav class="crumbs" aria-label="Drobečková navigace">
+    <ol>
+      <li><a href="index.html">Úvod</a></li>
+      <li><a href="#" data-koncept>Sportovní hodinky</a></li>
+      <li><a href="#" data-koncept>Suunto</a></li>
+      <li aria-current="page">Suunto Race</li>
+    </ol>
+  </nav>
+
+  <!-- ============ Галерея + покупка ============ -->
+  <div class="pd-top">
+
+    <!-- Галерея: ракурсы – это кадрирование одного SVG (viewBox).
+         FOTO: позже заменить <svg> на <img> с реальными фото. -->
+    <section class="gallery" aria-label="Galerie produktu">
+      <div class="gallery-main v-charcoal" data-variant-color>
+        <svg viewBox="0 0 400 480" role="img" aria-label="Suunto Race, celkový pohled" data-gallery-main><use href="#watch" width="400" height="480"/></svg>
+      </div>
+      <div class="thumbs v-charcoal" data-variant-color>
+        <button type="button" aria-pressed="true" data-view="0 0 400 480" aria-label="Celkový pohled"><svg viewBox="0 0 400 480" aria-hidden="true"><use href="#watch" width="400" height="480"/></svg></button>
+        <button type="button" aria-pressed="false" data-view="78 118 244 244" aria-label="Detail displeje"><svg viewBox="78 118 244 244" aria-hidden="true"><use href="#watch" width="400" height="480"/></svg></button>
+        <button type="button" aria-pressed="false" data-view="236 140 160 160" aria-label="Luneta a korunka"><svg viewBox="236 140 160 160" aria-hidden="true"><use href="#watch" width="400" height="480"/></svg></button>
+        <button type="button" aria-pressed="false" data-view="110 330 180 150" aria-label="Řemínek"><svg viewBox="110 330 180 150" aria-hidden="true"><use href="#watch" width="400" height="480"/></svg></button>
+      </div>
+      <p class="gallery-note">Ilustrace místo fotografií, skutečné snímky doplníme</p>
+    </section>
+
+    <!-- Покупка: все значения вариантов приходят из js/product.js -->
+    <section class="buy" aria-labelledby="pd-title">
+      <p class="pd-brand">Suunto</p>
+      <h1 id="pd-title" data-v="name">Suunto Race Titanium Charcoal</h1>
+      <p class="pd-code meta" data-v-wrap="code">Kód <span class="num" data-v="code">SS050932000</span></p>
+      <p class="pd-lead">Chytré GPS hodinky s velkým jasným AMOLED displejem a offline mapami. Pro trénink, závody i vyhodnocování každodenních aktivit</p>
+
+      <p class="price" aria-live="polite">
+        <span class="price-now is-sale" data-v="price">8 550 Kč</span>
+        <span class="price-old" data-v="old">13 390 Kč</span>
+        <span class="price-off" data-v="off">Black Friday −36 %</span>
+      </p>
+      <p class="stock" data-state="ok" data-v="stock">Skladem, odeslání ihned</p>
+
+      <form data-buy-form>
+        <fieldset class="variant">
+          <legend>Barva: <span data-v="colorName">Titanium Charcoal</span></legend>
+          <div class="options">
+            <label class="opt"><input type="radio" name="color" value="charcoal" checked><span class="swatch" style="background:#45464a"></span>Titanium Charcoal</label>
+            <label class="opt"><input type="radio" name="color" value="amethyst"><span class="swatch" style="background:#77698a"></span>Titanium Amethyst</label>
+            <label class="opt"><input type="radio" name="color" value="birch"><span class="swatch" style="background:#e9e5dc"></span>Birch <small>ocel</small></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="variant">
+          <legend>Balení</legend>
+          <div class="options">
+            <label class="opt opt--text"><input type="radio" name="pack" value="watch" checked>Pouze hodinky</label>
+            <label class="opt opt--text"><input type="radio" name="pack" value="performance">Performance <small>s hrudním pásem</small></label>
+          </div>
+        </fieldset>
+
+        <div class="add">
+          <div class="qty">
+            <button type="button" data-qty="-1" aria-label="Méně kusů"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+            <label class="sr-only" for="qty">Počet kusů</label>
+            <input id="qty" type="number" min="1" max="9" value="1" inputmode="numeric">
+            <button type="button" data-qty="1" aria-label="Více kusů"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+          </div>
+          <button class="btn btn--primary btn--lg" type="submit" data-add-btn>
+            <svg class="icon" aria-hidden="true"><use href="#i-cart"/></svg>Přidat do košíku
+          </button>
+        </div>
+      </form>
+
+      <ul class="perks">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><div>Osobní odběr zdarma <span>Pivovarská 13, Praha 5 – Smíchov</span></div></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg><div>Doprava od 59 Kč <span>GLS výdejní místo nebo box</span></div></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-wrench"/></svg><div>Oficiální servisní centrum Suunto <span>opravy přímo v Praze</span></div></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-gift"/></svg><div>Dárek k produktu <span>časově omezená akce Suunto</span></div></li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- ============ Ключевые параметры ============ -->
+  <section class="figures" aria-label="Klíčové parametry">
+    <dl>
+      <div><dt>AMOLED displej</dt><dd>1,43"</dd></div>
+      <div><dt>výdrž s 24/7 měřením tepu</dt><dd>12 dní</dd></div>
+      <div><dt>výdrž s GPS</dt><dd>50–200 h</dd></div>
+      <div><dt>voděodolnost</dt><dd>100 m</dd></div>
+      <div><dt>hmotnost s titanovou lunetou</dt><dd>69 g</dd></div>
+      <div><dt>sportovních režimů</dt><dd>95+</dd></div>
+    </dl>
+    <div class="ruler" aria-hidden="true"></div>
+  </section>
+
+  <!-- ============ Навигация по разделам ============ -->
+  <nav class="pd-nav" aria-label="Obsah stránky" data-pd-nav>
+    <ul>
+      <li><a href="#popis">Popis</a></li>
+      <li><a href="#parametry">Parametry</a></li>
+      <li><a href="#srovnani">Race a Race S</a></li>
+      <li><a href="#doprava">Doprava a servis</a></li>
+    </ul>
+  </nav>
+
+  <!-- Popis -->
+  <section class="pd-section" id="popis" aria-labelledby="popis-title">
+    <h2 class="h-section" id="popis-title">Pro koho jsou Suunto Race</h2>
+    <div class="two-col">
+      <div class="prose">
+        <p>Hodinky Suunto Race vznikly ve spolupráci s výkonnostními sportovci a mají 95 měnitelných sportovních profilů. Ocení je i outdooroví nadšenci: přesná GPS, detailní outdoorové mapy se záznamem i plánováním tras, barometrický výškoměr a kompas.</p>
+        <p>Race jsou prémiové sportovní hodinky pro celodenní nošení. Výrobce kompenzuje uhlíkovou stopu po celou dobu životnosti hodinek a hodinky jsou modulární a opravitelné, servisní centrum je v ČR.</p>
+
+        <h3>Klíčové vlastnosti</h3>
+        <ul class="feature-list">
+          <li>Bezplatné offline terénní mapy přímo v hodinkách</li>
+          <li>Dvoupásmová GPS/GNSS, barometrický výškoměr a kompas</li>
+          <li>Tréninková zátěž, pokrok a regenerace podle variability tepu (HRV)</li>
+          <li>Spánek včetně fází, kroky, kalorie a stres</li>
+          <li>Safírové sklíčko, odolnost podle vojenského standardu</li>
+          <li>Digitální korunka pro rychlé listování funkcemi a mapou</li>
+          <li>Suunto App, TrainingZone a přes 100 partnerských aplikací</li>
+        </ul>
+      </div>
+      <div>
+        <figure class="quote">
+          <blockquote>Suunto Race 2023 jsou nejlepší sportovní hodinky Suunto a nejlepší sportovní hodinky s AMOLED za nejlepší cenu od jakékoli společnosti</blockquote>
+          <figcaption>The5krunner, recenze</figcaption>
+        </figure>
+        <div class="box-list">
+          <h3>Obsah balení</h3>
+          <ul><li>Hodinky Suunto Race</li><li>Příručka</li><li>Nabíjecí kabel do USB zdroje</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parametry -->
+  <section class="pd-section" id="parametry" aria-labelledby="param-title">
+    <h2 class="h-section" id="param-title">Parametry</h2>
+    <div class="table-wrap">
+      <table class="spec-table">
+        <tbody>
+          <tr><th scope="row">Rozměry</th><td>49 × 13,3 mm</td></tr>
+          <tr><th scope="row">Hmotnost</th><td>69 g titanové modely, 83 g ocelové</td></tr>
+          <tr><th scope="row">Displej</th><td>1,43" AMOLED, dotykový</td></tr>
+          <tr><th scope="row">Luneta</th><td>Titan u modelů Titanium, jinak nerezová ocel</td></tr>
+          <tr><th scope="row">Sklíčko</th><td>Safírový krystal</td></tr>
+          <tr><th scope="row">Pouzdro</th><td>Polyamid vyztužený skleněnými vlákny</td></tr>
+          <tr><th scope="row">Řemínek</th><td>Hypoalergenní silikon</td></tr>
+          <tr><th scope="row">Voděodolnost</th><td>100 m, plavání a šnorchlování</td></tr>
+          <tr><th scope="row">Navigace</th><td>Dvoupásmová GPS/GNSS, offline mapy</td></tr>
+          <tr><th scope="row">Paměť pro mapy</th><td>32 GB titan, 16 GB ocel</td></tr>
+          <tr><th scope="row">Výdrž s GPS</th><td>50–200 h</td></tr>
+          <tr><th scope="row">Výdrž s 24/7 aktivitami</th><td>12 dní</td></tr>
+          <tr><th scope="row">Senzory</th><td>Tep na zápěstí, barometr, výškoměr, kompas</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Srovnání -->
+  <section class="pd-section" id="srovnani" aria-labelledby="srov-title">
+    <h2 class="h-section" id="srov-title">Race a Race S</h2>
+    <div class="table-wrap">
+      <table class="spec-table">
+        <thead>
+          <tr><th scope="col"></th><th scope="col">Suunto Race</th><th scope="col">Suunto Race S</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Hmotnost s řemínkem</th><td class="is-current">69 g titan, 83 g ocel</td><td>53 g titan, 60 g ocel</td></tr>
+          <tr><th scope="row">Průměr</th><td class="is-current">49 mm</td><td>45 mm</td></tr>
+          <tr><th scope="row">Displej</th><td class="is-current">1,43"</td><td>1,32"</td></tr>
+          <tr><th scope="row">Sklíčko</th><td class="is-current">Safírové</td><td>Gorilla Glass</td></tr>
+          <tr><th scope="row">Voděodolnost</th><td class="is-current">100 m</td><td>50 m</td></tr>
+          <tr><th scope="row">Vojenský standard</th><td class="is-current">MIL-STD</td><td>Ne</td></tr>
+          <tr><th scope="row">Výdrž s GPS</th><td class="is-current">50–200 h</td><td>30–120 h</td></tr>
+          <tr><th scope="row">Výdrž s 24/7 aktivitami</th><td class="is-current">12 dní</td><td>8 dní</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note meta">Race S je menší a lehčí, s kratší výdrží</p>
+  </section>
+
+  <!-- Doprava a servis -->
+  <section class="pd-section" id="doprava" aria-labelledby="dop-title">
+    <h2 class="h-section" id="dop-title">Doprava a servis</h2>
+    <div class="delivery-grid">
+      <div class="table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr><th scope="col">Doručení po ČR</th><th scope="col" class="n">Převodem</th><th scope="col" class="n">Kartou</th><th scope="col" class="n">Dobírka</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Osobní odběr, Smíchov</th><td class="n">zdarma</td><td class="n">zdarma</td><td class="n">—</td></tr>
+            <tr><th scope="row">GLS výdejní místo nebo box</th><td class="n">59 Kč</td><td class="n">69 Kč</td><td class="n">—</td></tr>
+            <tr><th scope="row">Balíkovna</th><td class="n">79 Kč</td><td class="n">89 Kč</td><td class="n">—</td></tr>
+            <tr><th scope="row">PPL ParcelShop</th><td class="n">80 Kč</td><td class="n">85 Kč</td><td class="n">—</td></tr>
+            <tr><th scope="row">Ekonomické doručení na adresu</th><td class="n">99 Kč</td><td class="n">125 Kč</td><td class="n">159 Kč</td></tr>
+            <tr><th scope="row">Česká pošta, Balík do ruky</th><td class="n">130 Kč</td><td class="n">150 Kč</td><td class="n">189 Kč</td></tr>
+            <tr><th scope="row">PPL na adresu</th><td class="n">140 Kč</td><td class="n">160 Kč</td><td class="n">199 Kč</td></tr>
+            <tr><th scope="row">Kurýr po Praze</th><td class="n">299 Kč</td><td class="n">—</td><td class="n">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <aside class="service-card">
+        <h3>Servis Suunto přímo v Praze</h3>
+        <p>H.S.H Sport je oficiálním servisním centrem Suunto pro 15 evropských zemí. Race jsou opravitelné a mají mnoho vyměnitelných dílů.</p>
+        <p>Na Slovensko doručujeme od 259 Kč, do ostatních zemí EU od 599 Kč.</p>
+        <a class="btn btn--secondary" href="index.html#servis">Jak funguje servis</a>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<!-- ============ Футер ============ -->
+<footer class="site-footer" id="kontakt">
+  <div class="container">
+    <div class="footer-grid">
+      <nav aria-labelledby="f1"><h3 id="f1">Sportovní hodinky</h3>
+        <ul><li><a href="#" data-koncept>Suunto</a></li><li><a href="#" data-koncept>Polar</a></li><li><a href="#" data-koncept>Garmin</a></li><li><a href="#" data-koncept>Digi Sport</a></li></ul></nav>
+      <nav aria-labelledby="f2"><h3 id="f2">Hodinky</h3>
+        <ul><li><a href="#" data-koncept>Timex</a></li><li><a href="#" data-koncept>Luminox</a></li><li><a href="#" data-koncept>Zeppelin</a></li><li><a href="#" data-koncept>Junkers</a></li><li><a href="#" data-koncept>Anne Klein</a></li></ul></nav>
+      <nav aria-labelledby="f3"><h3 id="f3">Sportovní potřeby</h3>
+        <ul><li><a href="#" data-koncept>VJ sport</a></li><li><a href="#" data-koncept>Ultrabreathe</a></li><li><a href="#" data-koncept>SPORTident</a></li><li><a href="#" data-koncept>Lupine</a></li><li><a href="#" data-koncept>Trimtex</a></li></ul></nav>
+      <nav aria-labelledby="f4"><h3 id="f4">Hry</h3>
+        <ul><li><a href="#" data-koncept>Společenské hry</a></li><li><a href="#" data-koncept>Šachy</a></li><li><a href="#" data-koncept>DGT</a></li><li><a href="#" data-koncept>ChessBase</a></li><li><a href="#" data-koncept>Šachová literatura</a></li><li><a href="#" data-koncept>Antikvariát</a></li></ul></nav>
+      <div class="footer-contact"><h3>Prodejna a servis</h3>
+        <address>H.S.H Sport, s.r.o.<br>Pivovarská 13<br>150 00 Praha 5 – Smíchov</address>
+        <p>Osobní odběr zdarma, autorizovaný servis Suunto a Polar</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <ul>
+        <li><a class="link" href="#" data-koncept>Doručování</a></li>
+        <li><a class="link" href="#" data-koncept>Platební metody</a></li>
+        <li><a class="link" href="#" data-koncept>Reklamace a odstoupení</a></li>
+        <li><a class="link" href="#" data-koncept>Osobní údaje</a></li>
+      </ul>
+      <span>© 2026 H.S.H Sport s.r.o.</span>
+      <p class="footer-note">Neoficiální koncept redesignu, který vytvořil Olzhas Ashimov. Nejde o skutečný obchod, objednávky se neodesílají. Texty a ceny převzaty z hshsport.cz pro ukázku.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Липкая панель покупки (только телефон) -->
+<div class="buy-bar" data-buy-bar aria-hidden="true">
+  <p class="price"><span class="price-now is-sale" data-v="price">8 550 Kč</span><span class="price-old" data-v="old">13 390 Kč</span></p>
+  <button class="btn btn--primary" type="button" data-bar-add tabindex="-1">Přidat do košíku</button>
+</div>
+
+<div class="toast" role="status" aria-live="polite" data-toast></div>
+<script src="js/main.js"></script>
+<script src="js/product.js"></script>
+</body>
+</html>
