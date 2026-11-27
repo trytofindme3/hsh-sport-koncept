@@ -80,7 +80,7 @@
 .opt {
   position: relative;
   display: inline-flex; align-items: center; gap: 10px;
-  min-height: 44px; padding: 8px 14px 8px 10px;
+  min-height: 44px; padding: 8px 16px 8px 12px;
   background: var(--card);
   border: 1px solid var(--line); border-radius: var(--r);
   font-size: 15px;
@@ -92,7 +92,7 @@
 .opt:has(input:checked) { border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
 .opt:has(input:focus-visible) { outline: 2px solid var(--text); outline-offset: 2px; }
 .opt:has(input:disabled) { opacity: 0.45; cursor: not-allowed; }
-.opt--text { padding-left: 14px; }
+.opt--text { padding-left: 16px; }
 .swatch { width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--line); }
 .opt small { color: var(--muted); font-size: 13px; }
 
