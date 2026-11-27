@@ -36,7 +36,8 @@ js/product.js     varianty, galerie, množství, lepicí lišta na mobilu
 assets/           logo, favicon, zdroj SVG ikon (sprite.svg.html)
 assets/foto/      fotografie produktů ve WebP
 docs/puvodni/     snímky původního webu pro srovnání
-docs/koncept/     snímky konceptu (desktop 1440 px, mobil 375 px)
+docs/koncept/     snímky konceptu (desktop 1440 px, mobil 375 px) a video před a po
+unslop-story/     zdroj videa: stará hlavička a hero se krok za krokem mění v nové
 ```
 
 Bez frameworků a bez sestavování: stačí otevřít `index.html` v prohlížeči.
